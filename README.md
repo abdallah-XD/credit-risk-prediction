@@ -65,7 +65,7 @@ wants to score people before pricing the loan.
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TB
   A[Raw application] --> B[CreditFeatures<br>19 features, learned from<br>training rows only]
   B --> C[XGBoost]
   C --> D[Probability]
