@@ -1,8 +1,28 @@
-# Credit risk prediction
+<p align="center">
+  <img src="docs/banner.webp" alt="Credit Risk Prediction: ROC-AUC 0.945 on unseen loans, six models compared, SHAP reasons for every score" width="100%">
+</p>
 
-Estimates how likely a loan is to default, sorts applicants into three risk bands and shows
-what moved each estimate. I built it during the Machine Learning Engineer track of the
-Digital Egypt Pioneers Initiative (DEPI).
+<h1 align="center">Credit risk prediction</h1>
+
+<p align="center">
+  Estimates how likely a loan is to default, sorts applicants into three risk bands and shows what moved each estimate.<br>Built during the Machine Learning Engineer track of the Digital Egypt Pioneers Initiative (DEPI).
+</p>
+
+<p align="center">
+  <a href="https://github.com/abdallah-XD/credit-risk-prediction/actions/workflows/tests.yml"><img src="https://github.com/abdallah-XD/credit-risk-prediction/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white" alt="Python 3.11+">
+  <img src="https://img.shields.io/badge/XGBoost-1F6FB2" alt="XGBoost">
+  <img src="https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white" alt="scikit-learn">
+  <img src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/Licence-MIT-6E7781" alt="MIT licence">
+</p>
+
+<p align="center">
+  <a href="#results">Results</a> ·
+  <a href="#what-changed-since-the-first-version">What changed</a> ·
+  <a href="#run-it">Run it</a> ·
+  <a href="#data-and-limits">Data and limits</a>
+</p>
 
 ![Demo page with an estimate and the reasons behind it](reports/figures/demo.png)
 
@@ -41,6 +61,17 @@ The loan grade and interest rate are set by the lender after a first look at the
 part of the score repeats the lender's own opinion. Trained without them, the model drops to a
 ROC-AUC of 0.900 and catches 53.2% of defaults. That is the fairer number for a lender who
 wants to score people before pricing the loan.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A[Raw application] --> B[CreditFeatures<br>19 features, learned from<br>training rows only]
+  B --> C[XGBoost]
+  C --> D[Probability]
+  C --> E[SHAP effect<br>of each input]
+  D --> F[Low, Medium<br>or High band]
+```
 
 ## What changed since the first version
 
