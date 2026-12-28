@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.ipynb_checkpoints/
+.env
+# Built by `python -m credit_risk.train`
+models/
